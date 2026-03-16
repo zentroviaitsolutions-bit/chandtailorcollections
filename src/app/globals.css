@@ -1,0 +1,246 @@
+@import "tailwindcss";
+
+/* =========================
+   FONT CONFIGURATION
+========================= */
+:root {
+  --font-playfair: var(--font-playfair);
+  --font-lora: var(--font-lora);
+  --font-montserrat: var(--font-montserrat);
+}
+
+/* Font family classes */
+.font-playfair {
+  font-family: var(--font-playfair), serif;
+}
+
+.font-lora {
+  font-family: var(--font-lora), serif;
+}
+
+.font-montserrat {
+  font-family: var(--font-montserrat), sans-serif;
+}
+
+/* =========================
+   LIGHT THEME (Sky Style)
+========================= */
+:root {
+  --bg-main: linear-gradient(
+    180deg,
+    #bfe7ff 0%,
+    #d8f3ff 40%,
+    #eaf7ff 100%
+  );
+
+  --bg-header: rgba(255, 255, 255, 0.6);
+  --bg-footer: rgba(166, 216, 255, 0.7);
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --border-soft: rgba(255, 255, 255, 0.4);
+
+  --accent: #38bdf8;
+  --button-bg: #38bdf8;
+  --button-text: #ffffff;
+}
+
+/* =========================
+   DARK THEME (Night Sky)
+========================= */
+.dark {
+  --bg-main: linear-gradient(
+    180deg,
+    #0f172a 0%,
+    #0b132b 50%,
+    #000814 100%
+  );
+
+  --bg-header: rgba(15, 23, 42, 0.7);
+  --bg-footer: rgba(11, 19, 43, 0.65);
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --border-soft: rgba(255, 255, 255, 0.1);
+
+  --accent: #8b5cf6;
+  --button-bg: #8b5cf6;
+  --button-text: #ffffff;
+}
+
+/* =========================
+   BASE BODY
+========================= */
+body {
+  background: var(--bg-main);
+  color: var(--text-primary);
+  min-height: 100vh;
+  transition: all 0.4s ease;
+  font-family: var(--font-montserrat), sans-serif;
+}
+
+/* Headings */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-playfair), serif;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+h1 { font-size: 3rem; font-weight: 800; }
+h2 { font-size: 2.25rem; }
+h3 { font-size: 1.875rem; }
+
+p, .text-premium {
+  font-family: var(--font-lora), serif;
+  line-height: 1.6;
+}
+
+/* =========================
+   PREMIUM BUTTON
+========================= */
+.btn-primary {
+  background: var(--button-bg);
+  color: var(--button-text);
+  padding: 14px 28px;
+  border-radius: 9999px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  transition: all 0.25s ease;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.btn-primary:active {
+  transform: scale(0.96);
+}
+
+.dark .btn-primary:hover {
+  box-shadow:
+    0 0 15px rgba(139, 92, 246, 0.6),
+    0 0 30px rgba(139, 92, 246, 0.4);
+}
+
+@media (max-width: 640px) {
+  .btn-primary {
+    width: 100%;
+    padding: 16px;
+    font-size: 16px;
+    border-radius: 14px;
+  }
+}
+
+/* =========================
+   DARK MODE STARS
+========================= */
+.dark body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(2px 2px at 10% 20%, rgba(255,255,255,0.9), transparent),
+    radial-gradient(1.5px 1.5px at 25% 80%, rgba(255,255,255,0.8), transparent);
+  background-repeat: repeat;
+  background-size: 350px 350px;
+  opacity: 0.7;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* =========================
+   SUN / MOON
+========================= */
+body::after {
+  content: "";
+  position: fixed;
+  top: 80px;
+  right: 80px;
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle, #ffd60a 45%, transparent 75%);
+  border-radius: 50%;
+  opacity: 0.8;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.dark body::after {
+  width: 140px;
+  height: 140px;
+  background: radial-gradient(circle, #facc15 45%, transparent 75%);
+  box-shadow:
+    0 0 40px rgba(255,255,255,0.4),
+    0 0 80px rgba(250,204,21,0.4);
+}
+
+/* =========================
+   SEARCH ANIMATION
+========================= */
+@keyframes slideDown {
+  from { transform: translateY(-20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.animate-slideDown {
+  animation: slideDown 0.3s ease forwards;
+}
+
+/* =========================
+   FORM INPUTS
+========================= */
+.label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.input {
+  width: 100%;
+  border: 1px solid var(--border-soft);
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: var(--bg-header);
+  color: var(--text-primary);
+  transition: border-color 0.2s ease;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.1);
+}
+
+/* ====================================================
+   SPLASH SCREEN BLUR SYSTEM (NEW ADDITION)
+==================================================== */
+
+/* Lock scroll */
+body.splash-active {
+  overflow: hidden;
+}
+
+/* Blur entire app behind splash */
+body.splash-active #__next {
+  filter: blur(10px);
+  transform: translateZ(0);
+  transition: filter 0.3s ease;
+}
+
+/* Extra safety for layout elements */
+body.splash-active main,
+body.splash-active header,
+body.splash-active footer {
+  filter: blur(10px);
+  transition: filter 0.3s ease;
+}
